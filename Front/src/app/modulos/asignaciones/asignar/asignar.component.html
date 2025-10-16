@@ -1,0 +1,25 @@
+<div class="contenedor">
+  <div class="grid-opciones">
+    <mat-card class="opcion-card" (click)="mostrarVista('asignacion-cursos')">
+      <div class="contenido-card">
+        <mat-icon class="icono">assignment_ind</mat-icon>
+        <h3 class="titulo-card">Asignar Cursos</h3>
+        <p class="descripcion-card">Gestiona las asignaciones de cursos a docentes.</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="opcion-card" (click)="mostrarVista('asignacion-docente')">
+      <div class="contenido-card">
+        <mat-icon class="icono">school</mat-icon>
+        <h3 class="titulo-card">Asignar Docentes</h3>
+        <p class="descripcion-card">Asigna las materias capacitadas para cada docente.</p>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Contenido dinámico según selección -->
+  <div class="contenido-dinamico" *ngIf="vistaActual">
+    <app-asignar-cursos *ngIf="vistaActual === 'asignacion-cursos'"></app-asignar-cursos>
+    <app-asignar-docentes *ngIf="vistaActual === 'asignacion-docente'"></app-asignar-docentes>
+  </div>
+</div>

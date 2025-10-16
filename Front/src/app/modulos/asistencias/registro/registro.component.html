@@ -1,0 +1,62 @@
+<div class="registro-container">
+  <mat-card>
+    <mat-card-title>Registro de Asistencias</mat-card-title>
+    <br>
+    <mat-card-content>
+      <form>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Grado</mat-label>
+          <mat-select [(ngModel)]="selected.grado_id" name="grado_id" (selectionChange)="onGradoSeleccionado()">
+            <mat-option *ngFor="let g of grados" [value]="g.id">{{ g.nombre }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Curso</mat-label>
+          <mat-select [(ngModel)]="selected.curso_id" name="curso_id" (selectionChange)="onCursoSeleccionado()">
+            <mat-option *ngFor="let c of cursos" [value]="c.id">{{ c.nombre }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Fecha</mat-label>
+          <input matInput type="date" [(ngModel)]="selected.fecha" name="fecha">
+        </mat-form-field>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <div *ngIf="asistencias.length > 0">
+    <mat-card>
+      <mat-card-title>Lista de Estudiantes</mat-card-title>
+      <mat-card-content>
+        <div *ngFor="let a of asistencias" class="asistencia-row">
+          <span>{{ a.nombre }}</span>
+          <mat-form-field appearance="fill">
+            <mat-label>Estado</mat-label>
+            <mat-select [(ngModel)]="a.estado" [name]="'estado_' + a.estudiante_id">
+              <mat-option value="Presente">Presente</mat-option>
+              <mat-option value="Ausente">Ausente</mat-option>
+              <mat-option value="Tarde">Tarde</mat-option>
+              <mat-option value="Justificado">Justificado</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill">
+            <mat-label>Motivo</mat-label>
+            <input matInput [(ngModel)]="a.observacion" [name]="'observacion_' + a.estudiante_id">
+          </mat-form-field>
+
+          <button mat-stroked-button color="accent" (click)="mostrarVista('observaciones')">
+                Observación
+              </button>
+
+          <div class="contenido-dinamico" *ngIf="vistaActual">
+            <app-observaciones *ngIf="vistaActual === 'observaciones'"></app-observaciones>
+          </div>
+        </div>
+        <button mat-raised-button color="primary" (click)="guardar()">Guardar Asistencias</button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

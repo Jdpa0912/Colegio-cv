@@ -1,0 +1,82 @@
+<div class="notificaciones-wrapper">
+  <mat-card class="notificaciones-card">
+
+    <!-- Encabezado -->
+    <div class="header-notificacion">
+      <mat-icon class="icono-notificacion">notifications</mat-icon>
+      <div>
+        <h2 class="titulo-notificacion">Centro de Notificaciones</h2>
+        <p class="descripcion-notificacion">
+          Cambia entre <strong>Notificaciones</strong> y <strong>Observaciones</strong>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Botones de navegación -->
+    <div class="tabs-switch">
+      <button mat-raised-button [color]="vista === 'notificaciones' ? 'primary' : ''"
+        (click)="cambiarVista('notificaciones')">
+        Notificaciones
+      </button>
+      <button mat-raised-button [color]="vista === 'observaciones' ? 'primary' : ''"
+        (click)="cambiarVista('observaciones')">
+        Observaciones
+      </button>
+    </div>
+
+
+    <!-- === Vista de NOTIFICACIONES === -->
+    <ng-container *ngIf="vista === 'notificaciones'">
+      <div *ngIf="notificaciones.length === 0" class="contenedor-placeholder">
+        <p>No tienes notificaciones registradas.</p>
+      </div>
+
+      <div *ngIf="notificaciones.length > 0">
+        <div class="filtros-y-boton">
+          <mat-checkbox [(ngModel)]="verSoloNoLeidas">
+            Mostrar solo no leídas
+          </mat-checkbox>
+
+          <button class="btn-leer-todo" (click)="marcarTodasComoLeidas()" matTooltip="Marcar todo como leído">
+            <mat-icon>done_all</mat-icon> Leer todo
+          </button>
+        </div>
+
+        <div class="lista-notificaciones">
+          <div class="noti-card" *ngFor="let noti of notificacionesFiltradas()" [class.leida]="noti.leido"
+            (click)="abrirDetalleNoti(noti)">
+            <mat-icon>{{ noti.leido ? 'drafts' : 'markunread' }}</mat-icon>
+            <div class="noti-contenido">
+              <div class="noti-mensaje">{{ noti.mensaje }}</div>
+              <div class="noti-inferior">
+                <span>{{ noti.creado_en | date:'medium' }}</span>
+                <span [class.leido]="noti.leido">● {{ noti.leido ? 'Leído' : 'No leído' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- === Vista de OBSERVACIONES === -->
+    <ng-container *ngIf="vista === 'observaciones'">
+      <div *ngIf="observaciones.length === 0" class="contenedor-placeholder">
+        <p>No tienes observaciones registradas.</p>
+      </div>
+
+      <div class="lista-notificaciones" *ngIf="observaciones.length > 0">
+        <div class="noti-card" *ngFor="let obs of observaciones" (click)="abrirDetalleObs(obs)">
+          <mat-icon>description</mat-icon>
+          <div class="noti-contenido">
+            <div class="noti-mensaje">{{ obs.texto }}</div>
+            <div class="noti-inferior">
+              <span>{{ obs.fecha | date:'medium' }}</span>
+              <span class="noti-tipo">({{ obs.tipo }})</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+  </mat-card>
+</div>

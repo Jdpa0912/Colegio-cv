@@ -1,0 +1,125 @@
+<div class="observaciones-container">
+  <mat-card>
+    <mat-card-title>Observaciones</mat-card-title>
+     <br>
+    <!-- Registrar Observación -->
+    <form
+      *ngIf="rolUsuario === 'coordinador' || rolUsuario === 'psico'"
+      (ngSubmit)="guardar()"
+      class="formulario"
+    >
+      <ng-container *ngIf="estudiantes.length > 0">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Seleccione el estudiante</mat-label>
+          <mat-select
+            [(ngModel)]="observacion.usuario_id"
+            name="usuario_id"
+            required
+          >
+            <mat-option value="">-- Seleccione --</mat-option>
+            <mat-option *ngFor="let e of estudiantes" [value]="e.id">
+              {{ e.nombre }} - {{ e.email }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </ng-container>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Observación</mat-label>
+        <textarea
+          matInput
+          [(ngModel)]="observacion.texto"
+          name="texto"
+          rows="4"
+          required
+        ></textarea>
+      </mat-form-field>
+
+      <mat-checkbox [(ngModel)]="observacion.notificar" name="notificar">
+        🔔 Notificar al padre de familia
+      </mat-checkbox>
+
+      <p class="alerta mat-caption text-warn">
+        ⚠ Una vez guardada, la observación no podrá ser editada.
+      </p>
+
+      <button mat-raised-button color="primary" type="submit">
+        Registrar Observación
+      </button>
+    </form>
+
+    <mat-divider class="separador"></mat-divider>
+
+    <!-- Buscador PSICO -->
+    <div
+      *ngIf="rolUsuario === 'psico' && estudiantes.length > 0"
+      class="buscador"
+    >
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Buscar observaciones por estudiante</mat-label>
+        <mat-select
+          [(ngModel)]="estudianteSeleccionado"
+          name="estudianteSeleccionado"
+          (selectionChange)="buscarPorEstudiante(estudianteSeleccionado)"
+        >
+          <mat-option value="">-- Seleccione --</mat-option>
+          <mat-option *ngFor="let e of estudiantes" [value]="e.id">
+            {{ e.nombre }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- Lista de Observaciones -->
+    <div class="lista-observaciones">
+      <h3>Historial de Observaciones</h3>
+
+      <!-- Filtro simple por usuario_id + resumen agrupado -->
+      <div class="filtro flex items-center gap-2 mb-3">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Filtrar por nombre de estudiante</mat-label>
+          <input matInput type="text" [(ngModel)]="filtroNombre" (keyup.enter)="onFiltrarPorNombre()">
+        </mat-form-field>
+      <button mat-raised-button color="primary" (click)="onFiltrarPorNombre()">Aplicar</button>
+      <button mat-stroked-button (click)="limpiarFiltroNombre()">Limpiar</button>
+      </div>
+      
+      <!-- Resumen agrupado (contador + expandir) -->
+      <div *ngFor="let g of grupos" class="mat-elevation-z2 item" style="margin-bottom:12px;">
+        <mat-card (click)="toggle(g.usuario_id)" style="cursor:pointer;">
+          <mat-card-title class="flex items-center justify-between">
+            <span>{{ g.estudiante }} </span>
+            <span><strong>{{ g.count }}</strong> {{ abiertos.has(g.usuario_id) ? '▲' : '▼' }}</span>
+          </mat-card-title>
+      
+          <mat-card-content *ngIf="abiertos.has(g.usuario_id)">
+            <div *ngFor="let o of g.items" style="padding:6px 0;">
+              <div class="text-muted">
+                <strong>Tipo:</strong> {{ o.tipo | lowercase }} |
+                <strong>Registrado por:</strong> {{ o.autor }} ({{ o.rol | lowercase }}) |
+                <strong>Fecha:</strong> {{ o.fecha | date:'short' }}
+              </div>
+              <div>{{ o.texto }}</div>
+              <div *ngIf="o.notificar" class="resaltado">🔔 Notificación enviada</div>
+              <mat-divider></mat-divider>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+
+      <ng-container *ngIf="!usarVistaAgrupada">
+    <mat-card *ngFor="let o of observaciones" class="mat-elevation-z2 item">
+      <mat-card-title>{{ o.estudiante }}</mat-card-title>
+      <mat-card-subtitle>
+        <strong>Tipo:</strong> {{ o.tipo }} |
+        <strong>Registrado por:</strong> {{ o.autor }} ({{ o.rol }}) |
+        <strong>Fecha:</strong> {{ o.fecha | date : 'short' }}
+      </mat-card-subtitle>
+      <mat-card-content>
+        <p>{{ o.texto }}</p>
+        <p *ngIf="o.notificar" class="resaltado">🔔 Notificación enviada</p>
+      </mat-card-content>
+    </mat-card>
+  </ng-container>
+</div>

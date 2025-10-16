@@ -1,0 +1,29 @@
+<div class="dashboard">
+  <h2 class="titulo">
+      👋 Bienvenido, <span class="nombre">{{ nombreRector }}</span>
+    </h2>
+
+  <div class="grid-opciones">
+    
+    <mat-card class="opcion-card" (click)="mostrarVista('observaciones')">
+      <div class="contenido-card">
+        <mat-icon class="icono">note_add</mat-icon>
+        <h3 class="titulo-card">Observaciones</h3>
+        <p class="descripcion-card">Registra y revisa observaciones a estudiantes.</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="opcion-card" (click)="mostrarVista('asistencias')">
+      <div class="contenido-card">
+        <mat-icon class="icono">check_circle</mat-icon>
+        <h3 class="titulo-card">Asistencias</h3>
+        <p class="descripcion-card">Revisa y marca asistencia por día.</p>
+      </div>
+    </mat-card>
+  </div>
+
+  <div class="contenido-dinamico" *ngIf="vistaActual">
+    <app-observaciones *ngIf="vistaActual === 'observaciones'"></app-observaciones>
+    <app-registro *ngIf="vistaActual === 'asistencias'"></app-registro>
+  </div>
+</div>

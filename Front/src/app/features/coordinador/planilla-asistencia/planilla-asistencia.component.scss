@@ -1,0 +1,12 @@
+mat-card{ border-radius:16px; }
+.table{ display:grid; gap:.5rem; }
+.thead, .row{
+  display:grid;
+  grid-template-columns: 1.1fr .6fr 1.2fr;
+  gap:.75rem;
+  align-items:center;
+}
+.thead{ font-weight:600; color:#3b3b3b; }
+.cell .mat-form-field{ width:100%; }
+.nombre{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.actions{ margin-top:1rem; display:flex; justify-content:flex-end; }

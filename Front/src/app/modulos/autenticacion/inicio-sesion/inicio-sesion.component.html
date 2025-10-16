@@ -1,0 +1,37 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <h2 class="mat-title text-center">Iniciar Sesión</h2>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Correo electrónico</mat-label>
+        <input matInput formControlName="email" type="email" placeholder="ejemplo@colegio.com" />
+        <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+          El correo es obligatorio
+        </mat-error>
+        <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
+          Formato inválido
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Contraseña</mat-label>
+        <input matInput formControlName="password" type="password" placeholder="******" />
+        <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+          La contraseña es obligatoria
+        </mat-error>
+      </mat-form-field>
+
+      <div class="text-center mt-4">
+        <button mat-raised-button color="primary" [disabled]="isSubmitting || loginForm.invalid">
+          <mat-spinner *ngIf="isSubmitting" diameter="20"></mat-spinner>
+          <span *ngIf="!isSubmitting">Ingresar</span>
+        </button>
+      </div>
+
+      <mat-error *ngIf="errorMessage" class="mt-3 text-center">
+        {{ errorMessage }}
+      </mat-error>
+    </form>
+  </mat-card>
+</div>

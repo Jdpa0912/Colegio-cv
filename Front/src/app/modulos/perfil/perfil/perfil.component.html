@@ -1,0 +1,98 @@
+<mat-card class="perfil-card">
+  <div class="perfil-header">
+    <mat-icon class="icono">person</mat-icon>
+    <div>
+      <h2 class="titulo">Mi Perfil</h2>
+      <p class="subtitulo">Completa tu información personal y médica</p>
+    </div>
+  </div>
+
+  <!-- 🔹 Mostrar resumen si existe -->
+  <div *ngIf="perfil && !mostrarFormulario" class="resumen-perfil">
+    <ul>
+      <li><strong>Nombre Completo:</strong>
+  {{ perfil.primer_nombre }}{{ perfil.segundo_nombre ? ' ' + perfil.segundo_nombre : '' }} {{ perfil.primer_apellido }} {{ perfil.segundo_apellido }}
+      </li>
+      <li><strong>Dirección:</strong> {{ perfil.direccion || 'No registrada' }}</li>
+      <li><strong>Teléfono:</strong> {{ perfil.telefono || 'No registrado' }}</li>
+      <li><strong>Info médica:</strong> {{ perfil.info_medica || 'No registrada' }}</li>
+      <li><strong>Nombre Padre de Familia:</strong> {{ perfil.padre_nombre_completo|| 'No registrado' }}</li>
+      <li><strong>Correo Padre de Familia:</strong> {{ perfil.padre_correo|| 'No registrado' }}</li>
+      <li><strong>Contacto emergencia:</strong> {{ perfil.contacto_emergencia || 'No registrado' }}</li>
+    </ul>
+
+    <button mat-stroked-button color="primary" (click)="mostrarFormulario = true">
+      <mat-icon>edit</mat-icon> Editar perfil
+    </button>
+  </div>
+
+  <!-- 🔹 Mostrar botón si no hay perfil -->
+  <div *ngIf="!perfil && !mostrarFormulario" class="resumen-perfil">
+    <p>Aún no has registrado tu información de perfil.</p>
+    <button mat-stroked-button color="primary" (click)="mostrarFormulario = true">
+      <mat-icon>person_add</mat-icon> Crear perfil
+    </button>
+  </div>
+
+  <!-- 🔹 Formulario para crear o editar -->
+  <form *ngIf="mostrarFormulario" [formGroup]="perfilForm" (ngSubmit)="guardar()" class="perfil-formulario">
+    <div class="form-grid">
+
+        <mat-form-field appearance="outline">
+          <mat-label>Primer nombre</mat-label>
+          <input matInput formControlName="primer_nombre" />
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Segundo nombre (opcional)</mat-label>
+          <input matInput formControlName="segundo_nombre" />
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Primer apellido</mat-label>
+          <input matInput formControlName="primer_apellido" />
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Segundo apellido</mat-label>
+          <input matInput formControlName="segundo_apellido" />
+        </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Dirección</mat-label>
+        <input matInput formControlName="direccion" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Teléfono</mat-label>
+        <input matInput formControlName="telefono" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Información médica</mat-label>
+        <textarea matInput formControlName="info_medica" rows="3"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre completo del padre</mat-label>
+        <input matInput formControlName="padre_nombre_completo" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Correo personal del padre</mat-label>
+        <input matInput formControlName="padre_correo" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Contacto de emergencia</mat-label>
+        <input matInput formControlName="contacto_emergencia" />
+      </mat-form-field>
+    </div>
+
+    <div class="boton-guardar">
+      <button mat-raised-button color="accent" type="submit" [disabled]="perfilForm.invalid">
+        <mat-icon>save</mat-icon> Guardar cambios
+      </button>
+    </div>
+  </form>
+</mat-card>

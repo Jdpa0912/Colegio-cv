@@ -1,0 +1,64 @@
+<div class="asignar-container">
+  <mat-card>
+    <mat-card-title>Asignar Cursos a Docentes</mat-card-title>
+    <br>
+    <mat-card-content>
+      <form>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Grado</mat-label>
+          <mat-select [(ngModel)]="nueva.grado_id" name="grado_id" (selectionChange)="onGradoSeleccionado()">
+            <mat-option *ngFor="let grado of grados" [value]="grado.id">{{ grado.nombre }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Curso</mat-label>
+          <mat-select [(ngModel)]="nueva.curso_id" name="curso_id" (selectionChange)="onCursoSeleccionado()">
+            <mat-option *ngFor="let curso of cursos" [value]="curso.id">{{ curso.nombre }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Materia</mat-label>
+          <mat-select [(ngModel)]="nueva.materia_id" name="materia_id" (selectionChange)="onMateriaSeleccionada()">
+            <mat-option *ngFor="let materia of materias" [value]="materia.id">{{ materia.nombre }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Docente</mat-label>
+          <mat-select [(ngModel)]="nueva.docente_id" name="docente_id">
+            <mat-option *ngFor="let docente of docentes" [value]="docente.id">{{ docente.nombre }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Salón</mat-label>
+          <input matInput [(ngModel)]="nueva.salon" name="salon" placeholder="Ej: 4B">
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" (click)="guardar()">Asignar</button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-divider class="divider"></mat-divider>
+
+  <mat-card>
+    <mat-card-title>Asignaciones Realizadas</mat-card-title>
+    <mat-card-content>
+      <mat-list *ngIf="asignaciones.length > 0; else sinDatos">
+        <mat-list-item *ngFor="let a of asignaciones">
+          {{ a.grado }} - {{ a.curso }} | {{ a.materia }} → {{ a.docente }}→ {{ a.salon }}
+          <span class="spacer"></span>
+          <button mat-icon-button color="warn" (click)="eliminar(a.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-list-item>
+      </mat-list>
+      <ng-template #sinDatos>
+        <p>No hay asignaciones registradas aún.</p>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+</div>

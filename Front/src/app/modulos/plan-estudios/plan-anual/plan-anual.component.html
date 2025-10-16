@@ -1,0 +1,11 @@
+<div class="plan-container">
+  <h2>📘 Planeación Anual</h2>
+
+  <div *ngFor="let curso of cursosAsignados" class="plan-card">
+    <h3>{{ curso.materia }} - {{ curso.curso }}</h3>
+    <textarea [(ngModel)]="planes[curso.id]" placeholder="Describe la planificación para este curso..."></textarea>
+    <button (click)="guardarPlan(curso.id)">Guardar Planeación</button>
+  </div>
+
+  <p *ngIf="mensaje">{{ mensaje }}</p>
+</div>

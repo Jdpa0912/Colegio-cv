@@ -1,0 +1,5 @@
+{
+  "watch": ["index.js", "app.js", "routes", "controllers", "models"],
+  "ext": "js",
+  "exec": "node index.js"
+}

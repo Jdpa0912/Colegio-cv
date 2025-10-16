@@ -1,0 +1,34 @@
+<mat-card *ngIf="filas?.length">
+   <mat-card-content>
+    <div class="table">
+      <div class="thead">
+        <div>Estudiante</div>
+        <div>Estado</div>
+        <div>Observación</div>
+      </div>
+
+      <div class="row" *ngFor="let a of filas; trackBy: track">
+        <div class="cell nombre">{{ a.nombre }}</div>
+        <div class="cell estado">
+          <mat-form-field appearance="fill">
+            <mat-select [(ngModel)]="a.estado" [name]="'estado_'+a.estudiante_id">
+              <mat-option value="Presente">Presente</mat-option>
+              <mat-option value="Ausente">Ausente</mat-option>
+              <mat-option value="Tarde">Tarde</mat-option>
+              <mat-option value="Justificado">Justificado</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="cell obs">
+          <mat-form-field appearance="fill">
+            <input matInput [(ngModel)]="a.observacion" [name]="'obs_'+a.estudiante_id" placeholder="(opcional)">
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button mat-raised-button color="primary" (click)="emitirGuardar()">Guardar Asistencias</button>
+    </div>
+  </mat-card-content>
+</mat-card>

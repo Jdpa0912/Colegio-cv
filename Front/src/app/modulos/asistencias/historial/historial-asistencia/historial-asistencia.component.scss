@@ -1,0 +1,29 @@
+.historia-asistencias-container {
+  max-width: 800px;
+  margin: auto;
+  padding: 2rem;
+
+  h2 {
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-end;
+  }
+
+  table {
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  mat-error {
+    color: red;
+    margin-top: 1rem;
+    display: block;
+  }
+}

@@ -1,0 +1,33 @@
+.card-notas {
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+
+.titulo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.filtros {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+
+  mat-form-field {
+    flex: 1;
+    min-width: 200px;
+  }
+}
+
+.tabla-notas {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.mensaje-vacio {
+  text-align: center;
+  color: #888;
+  margin-top: 2rem;
+}

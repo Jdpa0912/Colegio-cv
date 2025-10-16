@@ -1,0 +1,55 @@
+<div class="asignar-container">
+<mat-card>
+  <mat-card-title>Asignar Materia a Docente</mat-card-title>
+  <br> 
+  <!-- Campo autocompletado para buscar docente -->
+  <mat-form-field appearance="fill" class="w-100">
+    <mat-label>Buscar Docente</mat-label>
+    <input
+      type="text"
+      matInput
+      (input)="filtrarDocentes($event)"
+      [matAutocomplete]="auto"
+      [value]="docenteSeleccionado?.nombre || ''"
+      placeholder="Escriba el nombre del docente"
+    />
+    <mat-autocomplete #auto="matAutocomplete" (optionSelected)="docenteSeleccionado = $event.option.value">
+      <mat-option *ngFor="let d of docentesFiltrados$ | async" [value]="d">
+        {{ d.nombre }}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <!-- Lista de materias en selección múltiple -->
+  <mat-form-field appearance="fill" class="w-100">
+    <mat-label>Seleccionar Materias</mat-label>
+    <mat-select multiple [(ngModel)]="materiasSeleccionadas">
+      <mat-option *ngFor="let m of listaMaterias" [value]="m.id">{{ m.nombre }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="guardar()" [disabled]="!docenteSeleccionado || materiasSeleccionadas.length === 0">
+    Guardar
+  </button>
+</mat-card>
+
+<div *ngIf="mensaje" style="margin-top: 1rem; font-weight: bold;">
+  {{ mensaje }}
+</div>
+
+<!-- Lista de asignaciones actuales -->
+<mat-card class="mt-4">
+  <h3>Asignaciones Realizadas</h3>
+
+  <div *ngIf="asignaciones.length === 0">No hay asignaciones registradas.</div>
+
+  <mat-list *ngIf="asignaciones.length > 0" class="asignaciones-list scrollable-list">
+  <mat-list-item *ngFor="let a of asignaciones">
+    
+    <div matLine>{{ a.docente }} - {{ a.materia }}</div>
+  </mat-list-item>
+</mat-list>
+
+</mat-card>
+
+</div>

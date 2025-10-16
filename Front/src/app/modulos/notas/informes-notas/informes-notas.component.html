@@ -1,0 +1,63 @@
+<mat-card>
+  <h3>📋 Informes de Notas por Estudiante</h3>
+
+  <mat-form-field appearance="outline" class="filtro">
+    <mat-label>Selecciona un estudiante</mat-label>
+    <mat-select [(ngModel)]="estudianteSeleccionadoId" (selectionChange)="cargarNotas()">
+      <mat-option *ngFor="let est of estudiantes" [value]="est.id">
+        {{ est.nombre }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <div *ngIf="notasFiltradas.length > 0">
+    <div class="filtros">
+      <mat-form-field appearance="outline">
+        <mat-label>Periodo</mat-label>
+        <mat-select [(ngModel)]="filtroPeriodo" (selectionChange)="filtrarNotas()">
+          <mat-option value="">Todos</mat-option>
+          <mat-option *ngFor="let p of periodos" [value]="p">{{ p }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Materia</mat-label>
+        <mat-select [(ngModel)]="filtroMateria" (selectionChange)="filtrarNotas()">
+          <mat-option value="">Todas</mat-option>
+          <mat-option *ngFor="let m of materias" [value]="m">{{ m }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" (click)="limpiarFiltros()">Limpiar</button>
+    </div>
+
+    <table mat-table [dataSource]="notasFiltradas" class="mat-elevation-z2">
+      <ng-container matColumnDef="materia">
+        <th mat-header-cell *matHeaderCellDef>Materia</th>
+        <td mat-cell *matCellDef="let nota">{{ nota.materia }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="tipo">
+        <th mat-header-cell *matHeaderCellDef>Tipo</th>
+        <td mat-cell *matCellDef="let nota">{{ nota.tipo_evaluacion }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="valor">
+        <th mat-header-cell *matHeaderCellDef>Nota</th>
+        <td mat-cell *matCellDef="let nota">{{ nota.valor }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="periodo">
+        <th mat-header-cell *matHeaderCellDef>Periodo</th>
+        <td mat-cell *matCellDef="let nota">{{ nota.periodo }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+      <tr mat-row *matRowDef="let row; columns: columnas"></tr>
+    </table>
+  </div>
+
+  <div *ngIf="notasFiltradas.length === 0 && estudianteSeleccionadoId">
+    <p>No hay notas registradas para este estudiante.</p>
+  </div>
+</mat-card>

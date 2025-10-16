@@ -1,0 +1,144 @@
+.asignar-container {
+  max-width: 800px;
+  margin: auto;
+  padding: 2rem;
+  
+:host {
+  display: block;
+  padding: 2rem;
+  background-color: #f9f9f9;
+}
+
+mat-card {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+
+  mat-card-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #2c3e50;
+  }
+
+  mat-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+}
+
+/* === Formularios === */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.full-width,
+.w-100 {
+  width: 100%;
+}
+
+button {
+  align-self: flex-start;
+  min-width: 120px;
+}
+
+/* === Listas y elementos visuales === */
+
+mat-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.alerta {
+  font-size: 0.85rem;
+  color: #d32f2f;
+  font-weight: 500;
+}
+
+/* === Estilo para contenedores individuales === */
+
+.asignar-container,
+.registro-container,
+.observaciones-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  padding: 2rem;
+}
+
+/* === Secciones internas === */
+
+.buscador {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.lista-observaciones .item {
+  margin-bottom: 1rem;
+}
+
+.lista-observaciones h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.resaltado {
+  color: #1976d2;
+  font-weight: bold;
+}
+
+/* === Botones de acción === */
+mat-icon-button {
+  margin-left: 0.5rem;
+}
+
+button[mat-raised-button] {
+  border-radius: 6px;
+}
+
+/* === Asistencias específicas === */
+
+.asistencia-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  span {
+    flex: 1;
+    font-weight: 500;
+  }
+
+  mat-form-field {
+    flex: 1.5;
+  }
+}
+
+/* Responsivo */
+@media screen and (max-width: 768px) {
+  .asignar-container,
+  .registro-container,
+  .observaciones-container {
+    padding: 1rem;
+  }
+
+  mat-card-content {
+    gap: 0.8rem;
+  }
+
+  .asistencia-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+}/* === Estructura base para paneles y formularios === */

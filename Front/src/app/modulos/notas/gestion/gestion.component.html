@@ -1,0 +1,29 @@
+<div class="container">
+    <h2>Gestión de Notas</h2>
+
+    <!-- Select dinámico -->
+    <label for="asignacion">Seleccionar asignación:</label>
+    <select [(ngModel)]="asignacionSeleccionada" (change)="cargarNotas()">
+        <option [ngValue]="null">-- Seleccionar --</option>
+        <option *ngFor="let a of asignaciones" [ngValue]="a.id">
+            {{ getAsignacionLabel(a) }}
+        </option>
+
+    </select>
+
+    <!-- Tabla estudiantes + notas -->
+    <table *ngIf="estudiantes.length > 0">
+        <thead>
+            <tr>
+                <th>Estudiante</th>
+                <th>Nota</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let est of estudiantes">
+                <td>{{ est.estudiante }}</td>
+                <td>{{ est.valor ?? '—' }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

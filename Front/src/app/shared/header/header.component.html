@@ -1,0 +1,63 @@
+<header class="app-header">
+  <div class="header-container">
+    <!-- Lado izquierdo -->
+    <div class="header-left">
+      <mat-icon matTooltip="{{ role | titlecase }}" aria-label="Icono de Rol" class="role-icon">
+        {{ getRoleIcon(role) }}
+      </mat-icon>
+      <h1 class="app-title">Gestión Escolar</h1>
+    </div>
+
+    <!-- Lado derecho -->
+    <div *ngIf="email" class="header-right">
+      <div class="user-info">
+        <span class="welcome-text">Bienvenido,</span>
+        <span class="user-role clickable" (click)="goToDashboard()" matTooltip="Ir al panel principal">
+          {{ role?.toLowerCase() }}
+        </span>
+
+      </div>
+
+      <!-- Links por rol -->
+      <ng-container [ngSwitch]="role">
+        <ng-container *ngSwitchCase="'RECTOR'">
+          <a routerLink="/administracion/libros" class="nav-link">Administración</a>
+          <a routerLink="/asistencias/historial-asistencias" class="nav-link">Historial</a>
+          <a routerLink="/reportes" class="nav-link">Reportes</a>
+          <a routerLink="/asignaciones" class="nav-link">Asignaciones</a>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'TECNICO'">
+          <a routerLink="/administracion" class="nav-link">Administración</a>
+          <a routerLink="/reportes" class="nav-link">Reportes</a>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'COORDINADOR'">
+          <a routerLink="/perfil" class="nav-link">Mi Perfil</a>
+          <a routerLink="/asistencias/historial-asistencias" class="nav-link">Historial de Asistencias</a>
+          <a routerLink="/asignaciones" class="nav-link">Asignaciones</a>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'DOCENTE'">
+          <a routerLink="/notas/gestion" class="nav-link">Notas</a>
+          <a routerLink="/plan-estudios" class="nav-link">Plan de Estudios</a>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'ESTUDIANTE'">
+          <a routerLink="/perfil" class="nav-link">Mi Perfil</a>
+          <a routerLink="/estudiantes/informes" class="nav-link">Mis Informes</a>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'PSICO'">
+          <a routerLink="/reportes/observaciones" class="nav-link">Observaciones</a>
+        </ng-container>
+      </ng-container>
+
+      <!-- Logout -->
+      <button mat-flat-button color="warn" class="logout-btn" matTooltip="Cerrar sesión" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Salir</span>
+      </button>
+    </div>
+  </div>
+</header>

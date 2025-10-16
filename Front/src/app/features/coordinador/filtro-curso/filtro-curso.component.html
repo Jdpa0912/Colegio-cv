@@ -1,0 +1,22 @@
+<mat-card class="filtro-card">
+  <mat-card-content class="filtros-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Fecha</mat-label>
+      <input matInput type="date" [(ngModel)]="filtro.fecha" (change)="emitir()">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Grado</mat-label>
+      <mat-select [(ngModel)]="filtro.grado_id" (selectionChange)="onGradoChange()">
+        <mat-option *ngFor="let g of grados" [value]="g.id">{{ g.nombre }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Curso</mat-label>
+      <mat-select [(ngModel)]="filtro.curso_id" (selectionChange)="emitir()">
+        <mat-option *ngFor="let c of cursos" [value]="c.id">{{ c.nombre }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </mat-card-content>
+</mat-card>

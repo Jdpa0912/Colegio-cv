@@ -1,0 +1,20 @@
+<div class="dashboard">
+  <h2 class="titulo">👋 Bienvenido, <span class="nombre">{{ nombreCoordinador }}</span></h2>
+
+  <app-filtro-curso
+    [grados]="grados"
+    [cursos]="cursos"
+    (solicitarCursos)="cargarCursos($event)"
+    (cambio)="onFiltro($event)">
+  </app-filtro-curso>
+
+  <app-planilla-asistencia
+    *ngIf="estudiantes?.length"
+    [estudiantes]="estudiantes"
+    (guardar)="onGuardar($event)">
+  </app-planilla-asistencia>
+
+  <mat-card class="mt" *ngIf="mostrarObservaciones">
+    <app-observaciones></app-observaciones>
+  </mat-card>
+</div>

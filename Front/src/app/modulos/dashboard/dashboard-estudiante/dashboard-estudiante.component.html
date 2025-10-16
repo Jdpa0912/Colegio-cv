@@ -1,0 +1,31 @@
+<div class="dashboard-estudiante">
+  <h2 class="titulo">
+    👋 Bienvenido, <span class="nombre">{{ nombreEstudiante }}</span>
+  </h2>
+
+  <div class="grid-opciones">
+    <!-- Tarjeta: Informes -->
+    <mat-card class="opcion-card" (click)="mostrarVista('informes')">
+      <div class="contenido-card">
+        <mat-icon class="icono">bar_chart</mat-icon>
+        <h3 class="titulo-card">Informes Académicos</h3>
+        <p class="descripcion-card">Consulta tus notas finales y por periodo.</p>
+      </div>
+    </mat-card>
+
+    <!-- Tarjeta: Notificaciones -->
+    <mat-card class="opcion-card" (click)="mostrarVista('notificaciones')">
+      <div class="contenido-card">
+        <mat-icon class="icono">notifications_active</mat-icon>
+        <h3 class="titulo-card">Notificaciones</h3>
+        <p class="descripcion-card">Observaciones y alertas importantes.</p>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Contenido dinámico -->
+  <div class="contenido-dinamico" *ngIf="vistaActual">
+    <app-informes *ngIf="vistaActual === 'informes'"></app-informes>
+    <app-notificaciones *ngIf="vistaActual === 'notificaciones'"></app-notificaciones>
+  </div>
+</div>

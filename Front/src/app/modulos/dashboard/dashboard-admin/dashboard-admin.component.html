@@ -1,0 +1,17 @@
+<div class="dashboard">
+  <h2 class="titulo">🛠 Panel del Administrador</h2>
+
+  <div class="grid-opciones">
+    <mat-card class="opcion-card" *ngFor="let opcion of opciones" (click)="mostrarVista(opcion.id)">
+      <div class="contenido-card">
+        <mat-icon class="icono">{{ opcion.icono }}</mat-icon>
+        <h3 class="titulo-card">{{ opcion.titulo }}</h3>
+        <p class="descripcion-card">{{ opcion.descripcion }}</p>
+      </div>
+    </mat-card>
+  </div>
+
+  <div class="contenido-dinamico" *ngIf="vistaActual">
+    <app-usuarios *ngIf="vistaActual === 'usuarios'"></app-usuarios>
+  </div>
+</div>

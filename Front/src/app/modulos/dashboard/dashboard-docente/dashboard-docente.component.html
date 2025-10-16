@@ -1,0 +1,35 @@
+<div class="dashboard">
+  <h2 class="titulo">👨‍🏫 Panel del Docente</h2>
+
+  <div class="grid-opciones">
+    <mat-card class="opcion-card" (click)="mostrarVista('notas')">
+      <div class="contenido-card">
+        <mat-icon class="icono">grade</mat-icon>
+        <h3 class="titulo-card">Notas</h3>
+        <p class="descripcion-card">Gestión de notas por curso.</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="opcion-card" (click)="mostrarVista('observaciones')">
+      <div class="contenido-card">
+        <mat-icon class="icono">note_add</mat-icon>
+        <h3 class="titulo-card">Observaciones</h3>
+        <p class="descripcion-card">Registro de observaciones por estudiante.</p>
+      </div>
+    </mat-card>
+  </div>
+
+  <mat-card class="opcion-card" (click)="mostrarVista('plan')">
+  <div class="contenido-card">
+    <mat-icon class="icono">event_note</mat-icon>
+    <h3 class="titulo-card">Plan de Estudio</h3>
+    <p class="descripcion-card">Planeación anual por curso asignado.</p>
+  </div>
+</mat-card>
+
+  <div class="contenido-dinamico" *ngIf="vistaActual">
+    <app-gestion *ngIf="vistaActual === 'notas'"></app-gestion>
+    <app-observacion-estudiante *ngIf="vistaActual === 'observaciones'"></app-observacion-estudiante>
+    <app-plan-anual *ngIf="vistaActual === 'plan'"></app-plan-anual>
+  </div>
+</div>

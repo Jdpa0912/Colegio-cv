@@ -1,0 +1,67 @@
+.dashboard-estudiante {
+  padding: 2rem;
+  background: #f5f7fa;
+  min-height: 100vh;
+
+  .titulo {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: #333;
+
+    .nombre {
+      color: #3f51b5;
+    }
+  }
+
+  .grid-opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .opcion-card {
+    cursor: pointer;
+    padding: 1.5rem;
+    border-radius: 16px;
+    background: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .contenido-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+
+      .icono {
+        font-size: 36px;   
+        color: #3f51b5;
+        margin-bottom: 0.5rem;
+        line-height: 1;
+        height: 36px;  
+        width: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+       }
+
+
+      .titulo-card {
+        font-size: 1.2rem;
+        margin: 0.5rem 0;
+        color: #222;
+      }
+
+      .descripcion-card {
+        font-size: 0.95rem;
+        color: #666;
+      }
+    }
+  }
+}
